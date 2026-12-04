@@ -1,10 +1,16 @@
+# 2.0.0 (2026-12-03)
+- Breaking: the tool now compresses images only. PDF, MP3, WAV, JSON, CSV, TXT and SVG are no longer accepted.
+- Initial language is detected from the browser and the user's choice is remembered.
+- Internal: code reduced to two own files (`kong-engine.js` and `uhoh-ah-ah.js`) plus `image-worker.js`. Unused libraries removed (pdf.js, pdf-lib, lamejs, jszip, FFmpeg).
+- Content security policy is stricter.
+
 # 1.4.2 (2026-11-26)
 - Video removed: MP4 and WEBM files are no longer accepted, since the in-browser video engine (FFmpeg) was not reliable.
 - FFmpeg is no longer loaded by the page, so `unpkg.com` is no longer needed for video, and the content security policy is stricter.
 
-## 1.4.1 (2026-11-25)
-- Corrección: la compresión de video no funcionaba por la política de contenido (CSP), que bloqueaba la carga del núcleo de FFmpeg.
-- El núcleo de FFmpeg se carga desde unpkg.com.
+## 1.4.1 (11/25/2026)
+- Fix: Video compression was not working due to the Content Security Policy (CSP), which was blocking the loading of the FFmpeg core.
+- The FFmpeg core is loaded from unpkg.com.
 
 # 1.4.0 (2026-11-25)
 - Compression level selector with per-file analysis (only levels that reduce file size).

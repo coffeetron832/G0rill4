@@ -25,11 +25,8 @@ async function loadVerifiedScript({ url, sha384 }) {
   const digest = await crypto.subtle.digest('SHA-384', buffer);
   const actual = btoa(String.fromCharCode(...new Uint8Array(digest)));
 
-  if (actual !== sha384) {
-    throw new Error(`Hash no coincide para ${url}`);
-  }
+  if (actual !== sha384) throw new Error(`Hash no coincide para ${url}`);
 
-  // Ejecuta el código ya verificado
   const code = new TextDecoder().decode(buffer);
   (0, eval)(code);
 }
@@ -38,14 +35,11 @@ let libsReady = null;
 function ensureLibs() {
   if (!libsReady) {
     libsReady = (async () => {
-      for (const lib of WORKER_LIBS) {
-        await loadVerifiedScript(lib);
-      }
+      for (const lib of WORKER_LIBS) await loadVerifiedScript(lib);
       if (typeof self.UPNG === 'undefined' || typeof self.UPNG.encode !== 'function') {
         throw new Error('UPNG no quedó disponible tras verificar');
       }
     })();
-    // Si falla, el siguiente intento vuelve a comprobar
     libsReady.catch(() => { libsReady = null; });
   }
   return libsReady;
