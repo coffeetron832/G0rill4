@@ -1,3 +1,9 @@
+# 2.1.0 (2026-12-10)
+- Added "How it works" section with animated icons that explain the compression process step by step.
+- Added technical details and acknowledgements sections, crediting the open-source libraries used.
+- Internal: new `trust.css` and `trust.js` files for the trust section and animations; icon animations use CSS only.
+- Texts added in seven languages for the new sections.
+
 # 2.0.0 (2026-12-03)
 - Breaking: the tool now compresses images only. PDF, MP3, WAV, JSON, CSV, TXT and SVG are no longer accepted.
 - Initial language is detected from the browser and the user's choice is remembered.
