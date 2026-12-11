@@ -34,7 +34,7 @@
   <!-- Favicon Emoji -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦍</text></svg>">
 
-
+  <!-- Tema: se aplica antes de pintar la página para evitar un destello claro. -->
   <script>
     (function () {
       try {
@@ -47,13 +47,14 @@
     })();
   </script>
 
-  <!-- Google Fonts: Finger Paint -->
+   <!-- Google Fonts: Finger Paint (títulos) y Work Sans (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Finger+Paint&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Finger+Paint&family=Open+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <!-- Hoja de Estilos -->
+  <!-- Hojas de estilos -->
   <link rel="stylesheet" href="banana.css">
+  <link rel="stylesheet" href="trust.css">
 
   <!-- Librerías de procesamiento de imágenes (SRI: el navegador verifica el hash de cada archivo) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/compressorjs/1.2.1/compressor.min.js"
@@ -68,6 +69,14 @@
     integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous"></script>
 </head>
 <body>
+
+  <!-- Introducción: el texto aparece centrado y se desvanece antes de mostrar la interfaz -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-content">
+      <p class="intro-text" data-i18n="heroText">Compress your images 100% free</p>
+      <span class="intro-gorilla" aria-hidden="true">🦍</span>
+    </div>
+  </div>
 
   <noscript>
     <p>Please enable JavaScript to use Gorilla Image Compressor.</p>
@@ -104,7 +113,6 @@
           <span class="h1-top">Gorilla</span>
           <span class="h1-bottom">Image Compressor</span>
         </h1>
-        <p class="hero-text" id="heroText" data-i18n="heroText">Compress your images 100% free</p>
       </header>
 
       <div class="tabs-bar">
@@ -120,6 +128,78 @@
         <ul class="formats-grid" id="formatsList"></ul>
         <p class="formats-max" id="formatsMax"></p>
       </div>
+
+      <!-- Sección "¿Cómo funciona?" -->
+      <section class="how-it-works" id="howItWorks" aria-labelledby="howTitle">
+        <h2 class="how-title" id="howTitle" data-i18n="howTitle">How it works</h2>
+        <ol class="how-steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <svg class="step-icon icon-upload" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <g class="arrow">
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" x2="12" y1="3" y2="15" />
+              </g>
+            </svg>
+            <strong data-i18n="howStep1Title">Choose an image</strong>
+            <p data-i18n="howStep1Text">It is read inside your browser, as if you opened it in a tab.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <svg class="step-icon icon-minimize" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="m m1" d="M8 3v3a2 2 0 0 1-2 2H3" />
+              <path class="m m2" d="M21 8h-3a2 2 0 0 1-2-2V3" />
+              <path class="m m3" d="M3 16h3a2 2 0 0 1 2 2v3" />
+              <path class="m m4" d="M16 21v-3a2 2 0 0 1 2-2h3" />
+            </svg>
+            <strong data-i18n="howStep2Title">It is compressed here</strong>
+            <p data-i18n="howStep2Text">We test three levels and only offer the ones that really make the file smaller.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <svg class="step-icon icon-download" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <g class="arrow">
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </g>
+            </svg>
+            <strong data-i18n="howStep3Title">Download the result</strong>
+            <p data-i18n="howStep3Text">Your original image is never uploaded to any server.</p>
+          </li>
+        </ol>
+
+        <div class="how-tech">
+          <h3 class="how-tech-title" data-i18n="howTechSummary">Technical details</h3>
+          <ul>
+            <li data-i18n="howTech1">Decoding and encoding use the browser's Canvas API. PNG is encoded in a Web Worker, so the page does not freeze.</li>
+            <li data-i18n="howTech2">External libraries are checked with SRI (SHA-384): if a file changes, the browser refuses to run it.</li>
+            <li data-i18n="howTech3">A Content Security Policy blocks connections to any domain not on the list.</li>
+            <li><a href="https://github.com/coffeetron832/G0rill4" target="_blank" rel="noopener noreferrer" data-i18n="howTech4">The source code is open: see the repository.</a></li>
+          </ul>
+        </div>
+
+        <div class="how-thanks">
+          <h3 class="how-tech-title" data-i18n="howThanksTitle">Acknowledgements</h3>
+          <p class="how-thanks-intro" data-i18n="howThanksIntro">Gorilla is built on the work of these open-source libraries:</p>
+          <ul>
+            <li><strong>Canvas API</strong>: <span data-i18n="howThanksCanvas">reads and resizes the image in your browser.</span></li>
+            <li><strong>Web Workers</strong>: <span data-i18n="howThanksWorkers">encode PNG in the background, without freezing the page.</span></li>
+            <li><strong>UPNG.js</strong>: <span data-i18n="howThanksUpng">reduces PNG colors at the strongest level.</span></li>
+            <li><strong>Compressor.js</strong>: <span data-i18n="howThanksCompressor">compresses JPG and WEBP files.</span></li>
+            <li><strong>pako</strong>: <span data-i18n="howThanksPako">data compression used by UPNG.</span></li>
+            <li><strong>Lucide</strong>: <span data-i18n="howThanksLucide">interface icons.</span></li>
+            <li><strong>Finger Paint</strong>: <span data-i18n="howThanksFont">title typeface (Google Fonts).</span></li>
+          </ul>
+        </div>
+      </section>
 
     </main>
   </div>
@@ -206,9 +286,9 @@
   </template>
 
   <footer class="sticky-footer">
-    <a href="https://github.com/coffeetron832/G0rill4" target="_blank" rel="noopener noreferrer" class="footer-link">G0rill4<span class="sr-only" id="newTabNote">(opens in a new tab)</span></a>
+    <a href="https://github.com/coffeetron832/G0rill4" target="_blank" rel="noopener noreferrer" class="footer-link">Gorilla<span class="sr-only" id="newTabNote">(opens in a new tab)</span></a>
     <span class="dot-separator">|</span>
-    <span>v2.0.0</span>
+    <span>v2.1.0</span>
     <span class="dot-separator">|</span>
     <span>&copy; 2026 jahp.</span>
     <span class="dot-separator">|</span>
@@ -224,5 +304,6 @@
   <!-- Textos primero, después la lógica de la app -->
   <script defer src="uhoh-ah-ah.js"></script>
   <script defer src="kong-engine.js"></script>
+  <script defer src="trust.js"></script>
 </body>
 </html>

@@ -1,0 +1,373 @@
+/* =============================================================================
+   CONFIANZA / TRUST
+   Sección "¿Cómo funciona?" con iconos animados (CSS puro, repetición cada 5 s),
+   detalles técnicos, agradecimientos e informe tras cada compresión.
+   Usa las variables de banana.css.
+   ============================================================================= */
+
+/* ----- Sección "¿Cómo funciona?" ----- */
+
+.how-it-works {
+  width: 100%;
+  max-width: 880px;
+  margin: 24px auto 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  text-align: left;
+}
+
+.how-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.how-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.how-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.how-steps .step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--btn-text);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.how-steps strong {
+  font-size: 15px;
+  color: var(--text-strong);
+}
+
+.how-steps p {
+  font-size: 14px;
+  color: var(--text-p);
+}
+
+/* ----- Iconos animados (SVG + CSS, basados en Lucide) ----- */
+
+.step-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--accent-text);
+  overflow: visible;
+}
+
+/* Paso 1: la flecha de subida sube y vuelve. Ciclo de 5 s, con retardo de inicio */
+.step-icon .arrow {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.how-steps li:hover .icon-upload .arrow {
+  transform: translateY(-2px);
+}
+
+.how-it-works.is-visible .icon-upload .arrow {
+  animation: arrowUp 5s ease-out 0.2s infinite;
+}
+
+@keyframes arrowUp {
+  0%   { transform: translateY(0); }
+  8%   { transform: translateY(-3px); }
+  14%  { transform: translateY(0.5px); }
+  18%  { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+
+/* Paso 2: los cuatro trazos se juntan hacia el centro (compresión). Ciclo de 5 s */
+.icon-minimize .m {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.how-steps li:hover .icon-minimize .m1 { transform: translate(2px, 2px); }
+.how-steps li:hover .icon-minimize .m2 { transform: translate(-2px, 2px); }
+.how-steps li:hover .icon-minimize .m3 { transform: translate(2px, -2px); }
+.how-steps li:hover .icon-minimize .m4 { transform: translate(-2px, -2px); }
+
+.how-it-works.is-visible .icon-minimize .m1 { animation: squeezeA 5s ease-in-out 0.4s infinite; }
+.how-it-works.is-visible .icon-minimize .m2 { animation: squeezeB 5s ease-in-out 0.4s infinite; }
+.how-it-works.is-visible .icon-minimize .m3 { animation: squeezeC 5s ease-in-out 0.4s infinite; }
+.how-it-works.is-visible .icon-minimize .m4 { animation: squeezeD 5s ease-in-out 0.4s infinite; }
+
+@keyframes squeezeA { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(2px, 2px); } }
+@keyframes squeezeB { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(-2px, 2px); } }
+@keyframes squeezeC { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(2px, -2px); } }
+@keyframes squeezeD { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(-2px, -2px); } }
+
+/* Paso 3: la flecha de descarga baja y vuelve. Ciclo de 5 s, con retardo distinto */
+.how-steps li:hover .icon-download .arrow {
+  transform: translateY(2px);
+}
+
+.how-it-works.is-visible .icon-download .arrow {
+  animation: arrowDown 5s ease-out 0.6s infinite;
+}
+
+@keyframes arrowDown {
+  0%   { transform: translateY(0); }
+  8%   { transform: translateY(3px); }
+  14%  { transform: translateY(-0.5px); }
+  18%  { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+
+/* Movimiento reducido: sin animaciones ni transiciones de iconos */
+@media (prefers-reduced-motion: reduce) {
+  .step-icon .arrow,
+  .icon-minimize .m {
+    transition: none;
+    animation: none !important;
+  }
+
+  .how-steps li:hover .arrow,
+  .how-steps li:hover .m {
+    transform: none;
+  }
+}
+
+/* ----- Subsecciones: detalles técnicos y agradecimientos ----- */
+
+.how-tech,
+.how-thanks {
+  margin-top: 16px;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 12px;
+}
+
+.how-tech-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+}
+
+.how-tech ul,
+.how-thanks ul {
+  margin: 0 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.how-tech li,
+.how-thanks li {
+  font-size: 14px;
+  color: var(--text-p);
+  line-height: 1.5;
+}
+
+.how-tech a {
+  color: var(--accent-link);
+}
+
+.how-tech a:hover {
+  color: var(--accent-link-hover);
+}
+
+.how-thanks-intro {
+  font-size: 14px;
+  color: var(--text-p);
+  margin-bottom: 8px;
+}
+
+.how-thanks strong {
+  color: var(--text-2);
+}
+
+/* ----- Informe tras cada compresión ----- */
+
+.report {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  background: var(--chip);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.report-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.report-row dt {
+  color: var(--text-muted);
+}
+
+.report-row dd {
+  font-weight: 700;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.report-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  align-self: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.report-badge svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-text);
+}
+
+.report-link {
+  align-self: center;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--accent-link);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.report-link:hover {
+  color: var(--accent-link-hover);
+}
+
+@media (max-width: 720px) {
+  .how-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .how-it-works {
+    padding: 16px;
+  }
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+  pointer-events: none;
+  animation: introOverlay 5s ease both;
+}
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.intro-text {
+  display: block;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--text-2);
+  animation: typeIn 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+}
+
+.intro-gorilla {
+  font-size: 72px;
+  line-height: 1;
+  opacity: 0;
+  animation: introGorilla 1s ease-out 2.9s both;
+}
+
+/* La interfaz aparece cuando el overlay empieza a desvanecerse */
+.container {
+  animation: uiReveal 0.8s ease 4.6s both;
+}
+
+/* El overlay se mantiene visible durante la escritura y el gorila, y luego se desvanece */
+@keyframes introOverlay {
+  0%, 84%  { opacity: 1; visibility: visible; }
+  100%     { opacity: 0; visibility: hidden; }
+}
+
+/* Revelado suave de izquierda a derecha */
+@keyframes typeIn {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* Gorila: aparece con un ligero rebote */
+@keyframes introGorilla {
+  0%   { opacity: 0; transform: translateY(12px) scale(0.9); }
+  60%  { opacity: 1; transform: translateY(-4px) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes uiReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 600px) {
+  .intro-text {
+    font-size: 32px;
+  }
+
+  .intro-gorilla {
+    font-size: 56px;
+  }
+}
+
+/* Movimiento reducido: sin introducción animada */
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+
+  .container {
+    animation: none;
+  }
+}
