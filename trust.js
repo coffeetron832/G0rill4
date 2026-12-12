@@ -2,6 +2,7 @@
 // CONFIANZA / TRUST · trust.js
 // - Botón y modal "¿Cómo funciona?": abrir, cerrar (botón, Escape, clic fuera),
 //   gestión de foco y activación de las animaciones de iconos al abrir.
+// - Bloqueo del scroll y de los clics durante la introducción.
 // - Informe tras cada compresión (llamado desde kong-engine.js vía GorillaTrust.onResult).
 // Depende de uhoh-ah-ah.js (textos). Se carga después de kong-engine.js.
 // =============================================================================
@@ -76,6 +77,27 @@ const GorillaTrust = (() => {
     openButton.setAttribute('aria-expanded', 'false');
   }
 
+  // Bloquea el scroll mientras dura la intro (5 s) y lo libera después
+  function lockScrollDuringIntro() {
+    const intro = document.getElementById('intro');
+    if (!intro) return;
+
+    document.body.style.overflow = 'hidden';
+
+    const release = () => {
+      document.body.style.overflow = '';
+      intro.remove();
+    };
+
+    // La animación de la intro dura 5 s; se quita el overlay al terminar
+    intro.addEventListener('animationend', (e) => {
+      if (e.animationName === 'introOverlay') release();
+    });
+
+    // Respaldo por si la animación no se dispara
+    setTimeout(release, 5200);
+  }
+
   // Informe tras una compresión: se inserta en el modal de resultado visible
   function onResult(info) {
     const resultCard = document.querySelector('.tab-panel:not([hidden]) .result-card');
@@ -107,15 +129,15 @@ const GorillaTrust = (() => {
       <button type="button" class="report-link">${t.reportLink}</button>
     `;
 
-    // El enlace abre el modal explicativo (en lugar de hacer scroll)
+    // El enlace abre el modal explicativo
     box.querySelector('.report-link').addEventListener('click', () => {
-      // Cierra el modal de resultado antes de abrir la explicación
       open();
     });
   }
 
   function init() {
     initModal();
+    lockScrollDuringIntro();
   }
 
   return { init, onResult, open, close };

@@ -1,13 +1,15 @@
 /* =============================================================================
    CONFIANZA / TRUST
    Botón y modal "¿Cómo funciona?", iconos animados (CSS, se activan al abrir
-   el modal), detalles técnicos, agradecimientos e informe tras cada compresión.
+   el modal), detalles técnicos, agradecimientos, informe tras cada compresión
+   e introducción. Ajustes para móvil al final del archivo.
    Usa las variables de banana.css.
    ============================================================================= */
 
 /* ----- Botón "¿Cómo funciona?" (junto al selector de tema) ----- */
 
 .how-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -34,6 +36,23 @@
   stroke-width: 1.8;
 }
 
+/* Anillo pulsante: elemento propio para no pisar ::before/::after del tooltip */
+.how-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-text);
+  opacity: 0;
+  pointer-events: none;
+  animation: howRing 5s ease-out infinite;
+}
+
+@keyframes howRing {
+  0%   { transform: scale(0.85); opacity: 0.9; }
+  12%  { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
 /* ----- Modal "¿Cómo funciona?" (mismo estilo que .result-modal) ----- */
 
 .how-modal {
@@ -55,7 +74,10 @@
   width: 100%;
   max-width: 880px;
   max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 24px;
   background: var(--card);
   border: 1px solid var(--border-soft);
@@ -292,7 +314,9 @@
 .report-row {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
 
 .report-row dt {
@@ -304,6 +328,8 @@
   color: var(--text-strong);
   font-variant-numeric: tabular-nums;
   text-align: right;
+  margin-left: auto;
+  overflow-wrap: anywhere;
 }
 
 .report-badge {
@@ -312,6 +338,7 @@
   gap: 6px;
   margin-top: 4px;
   align-self: center;
+  max-width: 100%;
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--card);
@@ -319,17 +346,20 @@
   font-size: 12px;
   font-weight: 700;
   color: var(--text-2);
+  text-align: center;
 }
 
 .report-badge svg {
   width: 14px;
   height: 14px;
+  flex-shrink: 0;
   color: var(--accent-text);
 }
 
 .report-link {
   align-self: center;
   margin-top: 2px;
+  padding: 6px 4px;
   font-size: 12px;
   color: var(--accent-link);
   text-decoration: underline;
@@ -342,16 +372,6 @@
   color: var(--accent-link-hover);
 }
 
-@media (max-width: 720px) {
-  .how-steps {
-    grid-template-columns: 1fr;
-  }
-
-  .how-card {
-    padding: 16px;
-  }
-}
-
 /* =============================================================================
    INTRODUCCIÓN / INTRO
    Línea de tiempo:
@@ -359,6 +379,7 @@
    - 2,9 s → 3,9 s   aparece el gorila
    - 4,2 s → 5,0 s   el overlay se desvanece
    - 4,6 s → 5,4 s   entra la interfaz
+   El overlay captura clics, toques y scroll mientras dura la animación.
    ============================================================================= */
 
 .intro {
@@ -370,7 +391,9 @@
   justify-content: center;
   padding: 24px;
   background: var(--bg);
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: none;
+  overscroll-behavior: none;
   animation: introOverlay 5s ease both;
 }
 
@@ -423,13 +446,144 @@
   to   { opacity: 1; transform: none; }
 }
 
-@media (max-width: 600px) {
+/* =============================================================================
+   AJUSTES PARA MÓVIL (≤ 720 px)
+   Se aplican solo en pantallas pequeñas. Escritorio no cambia.
+   ============================================================================= */
+
+@media (max-width: 720px) {
+  .how-modal {
+    padding: 12px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .how-card {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 44px 16px 16px;   /* espacio arriba para que el botón de cerrar no tape el título */
+    border-radius: 14px;
+  }
+
+  .how-close {
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;              /* área de toque cómoda */
+  }
+
+  .how-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+    padding-right: 24px;
+  }
+
+  .how-steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .how-steps li {
+    flex-direction: row;       /* icono a la izquierda, texto a la derecha */
+    align-items: flex-start;
+    text-align: left;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .how-steps li > .step-num {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .how-steps li > .step-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    margin-top: 2px;
+  }
+
+  .how-steps li > strong,
+  .how-steps li > p {
+    text-align: left;
+  }
+
+  .how-steps li > strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .how-steps li > p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .how-tech,
+  .how-thanks {
+    margin-top: 14px;
+    padding-top: 10px;
+  }
+
+  .how-tech-title {
+    font-size: 14px;
+  }
+
+  .how-tech ul,
+  .how-thanks ul {
+    margin-left: 16px;
+    gap: 6px;
+  }
+
+  .how-tech li,
+  .how-thanks li {
+    font-size: 13px;
+  }
+
+  .how-thanks-intro {
+    font-size: 13px;
+  }
+
+  .how-button {
+    width: 40px;
+    height: 40px;              /* más fácil de tocar en el teléfono */
+  }
+
+  .how-button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .report {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .report-badge {
+    font-size: 11px;
+    white-space: normal;
+  }
+
+  .intro {
+    padding: 16px;
+  }
+
   .intro-text {
     font-size: 32px;
   }
 
   .intro-gorilla {
     font-size: 56px;
+  }
+}
+
+@media (max-width: 380px) {
+  .intro-text {
+    font-size: 26px;
+  }
+
+  .how-steps li {
+    padding: 10px;
+    gap: 10px;
   }
 }
 
@@ -453,32 +607,7 @@
   .how-steps li:hover .m {
     transform: none;
   }
-}
 
-/* ----- Borde circular pulsante del botón "¿Cómo funciona?" (ciclo de 5 s) ----- */
-
-.how-button {
-  position: relative;
-}
-
-/* Elemento propio para el anillo: así no se pisan ::before/::after del tooltip */
-.how-ring {
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid var(--accent-text);
-  opacity: 0;
-  pointer-events: none;
-  animation: howRing 5s ease-out infinite;
-}
-
-@keyframes howRing {
-  0%   { transform: scale(0.85); opacity: 0.9; }
-  12%  { transform: scale(1.25); opacity: 0; }
-  100% { transform: scale(1.25); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .how-ring {
     animation: none;
     opacity: 0;

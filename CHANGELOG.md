@@ -1,3 +1,8 @@
+# 2.2.2 (2026-12-12)
+- Fix: the intro overlay now blocks clicks, touch and scroll while it plays, so the upload area underneath no longer responds.
+- Fix: the "How it works" dialog and the top controls are adjusted for phones (spacing, touch targets and text wrapping).
+- Fix: the header and drop zone spacing is adjusted on small screens.
+
 # 2.2.1 (2026-12-11)
 - Fix: the download button in the result dialog now shows its label in the selected language (it always showed "Download").
 

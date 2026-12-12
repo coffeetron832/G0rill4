@@ -209,12 +209,6 @@ h1 {
   color: var(--text-2);
 }
 
-@media (max-width: 600px) {
-  .hero-text {
-    font-size: 19px;
-  }
-}
-
 /* =============================================================================
    PESTAÑAS
    ============================================================================= */
@@ -1016,7 +1010,7 @@ h1 {
 }
 
 /* =============================================================================
-   CONTROLES SUPERIORES: TEMA E IDIOMA
+   CONTROLES SUPERIORES: AYUDA, TEMA E IDIOMA
    ============================================================================= */
 
 .lang-selector-container {
@@ -1103,18 +1097,32 @@ h1 {
 
 @media (max-width: 600px) {
   body {
-    padding: 48px 16px 96px;
+    padding: 56px 16px 96px;
   }
 
   .h1-top { font-size: 42px; }
   .h1-bottom { font-size: 20px; }
 
-  .drop-zone {
-    min-height: 260px;
-    padding: 20px;
+  .hero {
+    gap: 6px;
+    margin-bottom: 4px;
   }
 
-  .drop-title { font-size: 17px; }
+  .hero-text {
+    font-size: 19px;
+  }
+
+  .drop-zone {
+    min-height: 240px;
+    padding: 20px 16px;
+  }
+
+  .drop-title {
+    font-size: 17px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
   .drop-title strong { font-size: 20px; }
 
   .drop-zone[data-state="feeding"] .idle-gorilla {
@@ -1153,18 +1161,52 @@ h1 {
   }
 
   .formats-grid {
-    gap: 8px 16px;
+    gap: 8px;
   }
 
+  .formats-grid li {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  /* Controles superiores: en una fila que no tapa el título */
   .lang-selector-container {
-    top: 12px;
-    right: 12px;
+    top: 10px;
+    right: 10px;
     gap: 6px;
   }
 
+  .lang-select {
+    max-width: 118px;
+    font-size: 12px;
+    padding: 5px 24px 5px 8px;
+  }
+
   .theme-toggle {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .tabs-bar {
+    gap: 6px;
+  }
+
+  .btn-add-tab {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 56px 12px 96px;
+  }
+
+  .h1-top { font-size: 36px; }
+  .h1-bottom { font-size: 17px; }
+
+  .lang-select {
+    max-width: 96px;
   }
 }
 
