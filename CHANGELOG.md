@@ -1,3 +1,6 @@
+# 2.2.1 (2026-12-11)
+- Fix: the download button in the result dialog now shows its label in the selected language (it always showed "Download").
+
 # 2.2.0 (2026-12-11)
 - "How it works" moved to a modal opened from a button next to the theme toggle. The modal closes with the button, Escape or a click outside, and returns focus to the button.
 
