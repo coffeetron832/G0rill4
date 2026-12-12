@@ -2,7 +2,7 @@
 // GORILLA IMAGE COMPRESSOR · kong-engine.js
 // Lógica de la app: i18n (usa translations de uhoh-ah-ah.js), tema, compresión
 // de imágenes (JPG, PNG, WEBP), plátano y pestañas.
-// Orden de carga: uhoh-ah-ah.js → kong-engine.js
+// Orden de carga: uhoh-ah-ah.js → kong-engine.js → trust.js
 // Dependencias externas (index.html): compressorjs, pako, UPNG, lucide.
 // PNG se codifica en image-worker.js (fuera del hilo principal).
 // =============================================================================
@@ -1245,6 +1245,18 @@ class TabInstance {
     this.setState('done');
     this.renderLabels();
 
+    // Informe tras la compresión (trust.js). Se llama después de renderizar el modal.
+    if (window.GorillaTrust && typeof GorillaTrust.onResult === 'function') {
+      GorillaTrust.onResult({
+        inputFormat: (fileExt(file.name) || '').toUpperCase(),
+        outputFormat: (extForOutput(outBlob) || '').toUpperCase(),
+        inputSize: file.size,
+        outputSize: outBlob.size,
+        width: null,
+        height: null
+      });
+    }
+
     this.setRing(0);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -1441,6 +1453,13 @@ function setLanguage(lang) {
     const key = el.getAttribute('data-i18n-tooltip');
     if (translations[lang][key]) el.dataset.tooltip = translations[lang][key];
   });
+
+  // Botón "¿Cómo funciona?" (aria-label y tooltip)
+  const howBtn = document.getElementById('howButton');
+  if (howBtn && translations[lang].howButton) {
+    howBtn.setAttribute('aria-label', translations[lang].howButton);
+    howBtn.dataset.tooltip = translations[lang].howButton;
+  }
 
   if (bananaSystem) bananaSystem.updateLanguage(lang);
   tabs.forEach((tab) => tab.updateLanguage());

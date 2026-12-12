@@ -1,3 +1,6 @@
+# 2.2.0 (2026-12-11)
+- "How it works" moved to a modal opened from a button next to the theme toggle. The modal closes with the button, Escape or a click outside, and returns focus to the button.
+
 # 2.1.0 (2026-12-10)
 - Added "How it works" section with animated icons that explain the compression process step by step.
 - Added technical details and acknowledgements sections, crediting the open-source libraries used.

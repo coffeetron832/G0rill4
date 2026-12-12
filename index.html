@@ -47,7 +47,7 @@
     })();
   </script>
 
-   <!-- Google Fonts: Finger Paint (títulos) y Work Sans (texto) -->
+  <!-- Google Fonts: Finger Paint (títulos) y Open Sans (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Finger+Paint&family=Open+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -84,8 +84,15 @@
 
   <a class="skip-link" id="skipLink" href="#workspace">Skip to main content</a>
 
-  <!-- Controles superiores: tema e idioma -->
+  <!-- Controles superiores: cómo funciona, tema e idioma -->
   <div class="lang-selector-container">
+        <button id="howButton" class="how-button" type="button"
+      aria-haspopup="dialog" aria-controls="howModal" aria-expanded="false"
+      aria-label="How it works" data-tooltip="How it works" data-tooltip-pos="bottom">
+      <span class="how-ring" aria-hidden="true"></span>
+      <i data-lucide="info" aria-hidden="true"></i>
+    </button>
+
     <button id="themeToggle" class="theme-toggle" type="button"
       aria-label="Switch to dark mode"
       data-tooltip="Switch to dark mode" data-tooltip-pos="bottom">
@@ -129,8 +136,17 @@
         <p class="formats-max" id="formatsMax"></p>
       </div>
 
-      <!-- Sección "¿Cómo funciona?" -->
-      <section class="how-it-works" id="howItWorks" aria-labelledby="howTitle">
+    </main>
+  </div>
+
+  <!-- Modal "¿Cómo funciona?" (se abre desde el botón junto al tema) -->
+  <div class="how-modal" id="howModal" hidden>
+    <section class="how-card" role="dialog" aria-modal="true" aria-labelledby="howTitle" tabindex="-1">
+      <button class="how-close" id="howClose" type="button" aria-label="Close">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+
+      <div class="how-it-works" id="howItWorks">
         <h2 class="how-title" id="howTitle" data-i18n="howTitle">How it works</h2>
         <ol class="how-steps">
           <li>
@@ -199,9 +215,8 @@
             <li><strong>Finger Paint</strong>: <span data-i18n="howThanksFont">title typeface (Google Fonts).</span></li>
           </ul>
         </div>
-      </section>
-
-    </main>
+      </div>
+    </section>
   </div>
 
   <!-- Plantilla de una pestaña -->
@@ -288,7 +303,7 @@
   <footer class="sticky-footer">
     <a href="https://github.com/coffeetron832/G0rill4" target="_blank" rel="noopener noreferrer" class="footer-link">Gorilla<span class="sr-only" id="newTabNote">(opens in a new tab)</span></a>
     <span class="dot-separator">|</span>
-    <span>v2.1.0</span>
+    <span>v2.2.0</span>
     <span class="dot-separator">|</span>
     <span>&copy; 2026 jahp.</span>
     <span class="dot-separator">|</span>

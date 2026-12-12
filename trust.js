@@ -1,44 +1,92 @@
 // =============================================================================
 // CONFIANZA / TRUST · trust.js
-// - Revelado de la sección "¿Cómo funciona?" al entrar en pantalla (activa las
-//   animaciones de iconos una vez).
+// - Botón y modal "¿Cómo funciona?": abrir, cerrar (botón, Escape, clic fuera),
+//   gestión de foco y activación de las animaciones de iconos al abrir.
 // - Informe tras cada compresión (llamado desde kong-engine.js vía GorillaTrust.onResult).
 // Depende de uhoh-ah-ah.js (textos). Se carga después de kong-engine.js.
 // =============================================================================
 
 const GorillaTrust = (() => {
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Activa las animaciones de los iconos cuando la sección entra en pantalla (una vez)
-  function initRevealOnScroll() {
-    const section = document.getElementById('howItWorks');
-    if (!section) return;
+  let modal = null;
+  let card = null;
+  let openButton = null;
+  let lastFocus = null;
 
-    if (!('IntersectionObserver' in window)) {
-      section.classList.add('is-visible');
-      return;
+  function isOpen() {
+    return Boolean(modal) && !modal.hidden;
+  }
+
+  function open() {
+    if (!modal || isOpen()) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    card.classList.toggle('is-visible', !reduceMotion());
+    if (openButton) openButton.setAttribute('aria-expanded', 'true');
+    // Pequeño retraso para que el foco no caiga durante la animación de entrada
+    setTimeout(() => card.focus({ preventScroll: true }), 0);
+  }
+
+  function close() {
+    if (!modal || !isOpen()) return;
+    modal.hidden = true;
+    card.classList.remove('is-visible');
+    if (openButton) openButton.setAttribute('aria-expanded', 'false');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  // Mantiene el foco dentro del modal mientras está abierto
+  function trapFocus(e) {
+    if (e.key !== 'Tab') return;
+    const items = [...card.querySelectorAll('a[href], button:not([disabled])')];
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
     }
+  }
 
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        section.classList.add('is-visible');
-        io.disconnect();
-      }
-    }, { threshold: 0.3 });
+  function initModal() {
+    modal = document.getElementById('howModal');
+    card = modal ? modal.querySelector('.how-card') : null;
+    openButton = document.getElementById('howButton');
+    const closeButton = document.getElementById('howClose');
+    if (!modal || !card || !openButton) return;
 
-    io.observe(section);
+    openButton.addEventListener('click', open);
+    if (closeButton) closeButton.addEventListener('click', close);
+
+    // Clic en el fondo (fuera de la tarjeta) cierra
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+
+    card.addEventListener('keydown', trapFocus);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) close();
+    });
+
+    openButton.setAttribute('aria-expanded', 'false');
   }
 
   // Informe tras una compresión: se inserta en el modal de resultado visible
   function onResult(info) {
-    const card = document.querySelector('.tab-panel:not([hidden]) .result-card');
-    if (!card) return;
+    const resultCard = document.querySelector('.tab-panel:not([hidden]) .result-card');
+    if (!resultCard) return;
 
-    let box = card.querySelector('.report');
+    let box = resultCard.querySelector('.report');
     if (!box) {
       box = document.createElement('div');
       box.className = 'report';
-      const share = card.querySelector('.share-block');
-      card.insertBefore(box, share || null);
+      const share = resultCard.querySelector('.share-block');
+      resultCard.insertBefore(box, share || null);
     }
 
     const t = translations[currentLang] || translations.en;
@@ -59,17 +107,18 @@ const GorillaTrust = (() => {
       <button type="button" class="report-link">${t.reportLink}</button>
     `;
 
+    // El enlace abre el modal explicativo (en lugar de hacer scroll)
     box.querySelector('.report-link').addEventListener('click', () => {
-      const section = document.getElementById('howItWorks');
-      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Cierra el modal de resultado antes de abrir la explicación
+      open();
     });
   }
 
   function init() {
-    initRevealOnScroll();
+    initModal();
   }
 
-  return { init, onResult };
+  return { init, onResult, open, close };
 })();
 
 document.addEventListener('DOMContentLoaded', GorillaTrust.init);

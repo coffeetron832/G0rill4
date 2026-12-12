@@ -1,20 +1,103 @@
 /* =============================================================================
    CONFIANZA / TRUST
-   Sección "¿Cómo funciona?" con iconos animados (CSS puro, repetición cada 5 s),
-   detalles técnicos, agradecimientos e informe tras cada compresión.
+   Botón y modal "¿Cómo funciona?", iconos animados (CSS, se activan al abrir
+   el modal), detalles técnicos, agradecimientos e informe tras cada compresión.
    Usa las variables de banana.css.
    ============================================================================= */
 
-/* ----- Sección "¿Cómo funciona?" ----- */
+/* ----- Botón "¿Cómo funciona?" (junto al selector de tema) ----- */
+
+.how-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.how-button:hover,
+.how-button:focus-visible {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.how-button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+
+/* ----- Modal "¿Cómo funciona?" (mismo estilo que .result-modal) ----- */
+
+.how-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--overlay);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+.how-card {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px var(--shadow);
+  animation: popIn 0.25s ease;
+}
+
+.how-card:focus {
+  outline: none;
+}
+
+.how-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.how-close:hover {
+  background: var(--chip);
+  color: var(--text);
+}
+
+.how-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ----- Sección "¿Cómo funciona?" (contenido del modal) ----- */
 
 .how-it-works {
   width: 100%;
-  max-width: 880px;
-  margin: 24px auto 0;
-  padding: 24px;
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
-  border-radius: 12px;
   text-align: left;
 }
 
@@ -40,7 +123,7 @@
   align-items: center;
   gap: 8px;
   padding: 16px;
-  background: var(--card);
+  background: var(--surface);
   border: 1px solid var(--border-soft);
   border-radius: 10px;
   text-align: center;
@@ -78,7 +161,6 @@
   overflow: visible;
 }
 
-/* Paso 1: la flecha de subida sube y vuelve. Ciclo de 5 s, con retardo de inicio */
 .step-icon .arrow {
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -87,8 +169,31 @@
   transform: translateY(-2px);
 }
 
-.how-it-works.is-visible .icon-upload .arrow {
+.how-steps li:hover .icon-download .arrow {
+  transform: translateY(2px);
+}
+
+.icon-minimize .m {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.how-steps li:hover .icon-minimize .m1 { transform: translate(2px, 2px); }
+.how-steps li:hover .icon-minimize .m2 { transform: translate(-2px, 2px); }
+.how-steps li:hover .icon-minimize .m3 { transform: translate(2px, -2px); }
+.how-steps li:hover .icon-minimize .m4 { transform: translate(-2px, -2px); }
+
+/* Las animaciones solo corren mientras el modal está abierto (clase is-visible en .how-card) */
+.how-card.is-visible .icon-upload .arrow {
   animation: arrowUp 5s ease-out 0.2s infinite;
+}
+
+.how-card.is-visible .icon-minimize .m1 { animation: squeezeA 5s ease-in-out 0.4s infinite; }
+.how-card.is-visible .icon-minimize .m2 { animation: squeezeB 5s ease-in-out 0.4s infinite; }
+.how-card.is-visible .icon-minimize .m3 { animation: squeezeC 5s ease-in-out 0.4s infinite; }
+.how-card.is-visible .icon-minimize .m4 { animation: squeezeD 5s ease-in-out 0.4s infinite; }
+
+.how-card.is-visible .icon-download .arrow {
+  animation: arrowDown 5s ease-out 0.6s infinite;
 }
 
 @keyframes arrowUp {
@@ -99,35 +204,6 @@
   100% { transform: translateY(0); }
 }
 
-/* Paso 2: los cuatro trazos se juntan hacia el centro (compresión). Ciclo de 5 s */
-.icon-minimize .m {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.how-steps li:hover .icon-minimize .m1 { transform: translate(2px, 2px); }
-.how-steps li:hover .icon-minimize .m2 { transform: translate(-2px, 2px); }
-.how-steps li:hover .icon-minimize .m3 { transform: translate(2px, -2px); }
-.how-steps li:hover .icon-minimize .m4 { transform: translate(-2px, -2px); }
-
-.how-it-works.is-visible .icon-minimize .m1 { animation: squeezeA 5s ease-in-out 0.4s infinite; }
-.how-it-works.is-visible .icon-minimize .m2 { animation: squeezeB 5s ease-in-out 0.4s infinite; }
-.how-it-works.is-visible .icon-minimize .m3 { animation: squeezeC 5s ease-in-out 0.4s infinite; }
-.how-it-works.is-visible .icon-minimize .m4 { animation: squeezeD 5s ease-in-out 0.4s infinite; }
-
-@keyframes squeezeA { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(2px, 2px); } }
-@keyframes squeezeB { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(-2px, 2px); } }
-@keyframes squeezeC { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(2px, -2px); } }
-@keyframes squeezeD { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(-2px, -2px); } }
-
-/* Paso 3: la flecha de descarga baja y vuelve. Ciclo de 5 s, con retardo distinto */
-.how-steps li:hover .icon-download .arrow {
-  transform: translateY(2px);
-}
-
-.how-it-works.is-visible .icon-download .arrow {
-  animation: arrowDown 5s ease-out 0.6s infinite;
-}
-
 @keyframes arrowDown {
   0%   { transform: translateY(0); }
   8%   { transform: translateY(3px); }
@@ -136,19 +212,10 @@
   100% { transform: translateY(0); }
 }
 
-/* Movimiento reducido: sin animaciones ni transiciones de iconos */
-@media (prefers-reduced-motion: reduce) {
-  .step-icon .arrow,
-  .icon-minimize .m {
-    transition: none;
-    animation: none !important;
-  }
-
-  .how-steps li:hover .arrow,
-  .how-steps li:hover .m {
-    transform: none;
-  }
-}
+@keyframes squeezeA { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(2px, 2px); } }
+@keyframes squeezeB { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(-2px, 2px); } }
+@keyframes squeezeC { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(2px, -2px); } }
+@keyframes squeezeD { 0%, 20%, 100% { transform: translate(0, 0); } 10% { transform: translate(-2px, -2px); } }
 
 /* ----- Subsecciones: detalles técnicos y agradecimientos ----- */
 
@@ -280,10 +347,19 @@
     grid-template-columns: 1fr;
   }
 
-  .how-it-works {
+  .how-card {
     padding: 16px;
   }
 }
+
+/* =============================================================================
+   INTRODUCCIÓN / INTRO
+   Línea de tiempo:
+   - 0,3 s → 2,7 s   el texto se escribe (clip-path)
+   - 2,9 s → 3,9 s   aparece el gorila
+   - 4,2 s → 5,0 s   el overlay se desvanece
+   - 4,6 s → 5,4 s   entra la interfaz
+   ============================================================================= */
 
 .intro {
   position: fixed;
@@ -322,24 +398,20 @@
   animation: introGorilla 1s ease-out 2.9s both;
 }
 
-/* La interfaz aparece cuando el overlay empieza a desvanecerse */
 .container {
   animation: uiReveal 0.8s ease 4.6s both;
 }
 
-/* El overlay se mantiene visible durante la escritura y el gorila, y luego se desvanece */
 @keyframes introOverlay {
   0%, 84%  { opacity: 1; visibility: visible; }
   100%     { opacity: 0; visibility: hidden; }
 }
 
-/* Revelado suave de izquierda a derecha */
 @keyframes typeIn {
   from { clip-path: inset(0 100% 0 0); }
   to   { clip-path: inset(0 0 0 0); }
 }
 
-/* Gorila: aparece con un ligero rebote */
 @keyframes introGorilla {
   0%   { opacity: 0; transform: translateY(12px) scale(0.9); }
   60%  { opacity: 1; transform: translateY(-4px) scale(1.05); }
@@ -361,7 +433,7 @@
   }
 }
 
-/* Movimiento reducido: sin introducción animada */
+/* Movimiento reducido: sin introducción, sin animaciones de iconos */
 @media (prefers-reduced-motion: reduce) {
   .intro {
     display: none;
@@ -369,5 +441,46 @@
 
   .container {
     animation: none;
+  }
+
+  .step-icon .arrow,
+  .icon-minimize .m {
+    transition: none;
+    animation: none !important;
+  }
+
+  .how-steps li:hover .arrow,
+  .how-steps li:hover .m {
+    transform: none;
+  }
+}
+
+/* ----- Borde circular pulsante del botón "¿Cómo funciona?" (ciclo de 5 s) ----- */
+
+.how-button {
+  position: relative;
+}
+
+/* Elemento propio para el anillo: así no se pisan ::before/::after del tooltip */
+.how-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-text);
+  opacity: 0;
+  pointer-events: none;
+  animation: howRing 5s ease-out infinite;
+}
+
+@keyframes howRing {
+  0%   { transform: scale(0.85); opacity: 0.9; }
+  12%  { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-ring {
+    animation: none;
+    opacity: 0;
   }
 }
