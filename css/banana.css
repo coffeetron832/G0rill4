@@ -112,10 +112,10 @@ body {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  padding: 64px 32px 96px;
+  padding: 64px 32px 32px;
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
   position: relative;
   transition: background 0.2s, color 0.2s;
 }
@@ -949,51 +949,7 @@ h1 {
   color: var(--text-muted);
 }
 
-/* =============================================================================
-   FOOTER STICKY
-   ============================================================================= */
-
-.sticky-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: var(--bg);
-  border-top: 1px solid var(--border-footer);
-  padding: 12px 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  color: var(--text-muted);
-  z-index: 100;
-}
-
-.sticky-footer span {
-  white-space: nowrap;
-}
-
-.sticky-footer .dot-separator {
-  color: var(--dot);
-}
-
-.footer-link {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.footer-link:hover {
-  color: var(--text);
-  text-decoration: underline;
-}
-
-.privacy-note {
-  cursor: help;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
-}
+/* El pie de página (.site-footer) tiene sus estilos en footer.css */
 
 /* =============================================================================
    CANVAS DE FÍSICA DEL PLÁTANO
@@ -1097,7 +1053,7 @@ h1 {
 
 @media (max-width: 600px) {
   body {
-    padding: 56px 16px 96px;
+    padding: 56px 16px 32px;
   }
 
   .h1-top { font-size: 42px; }
@@ -1199,7 +1155,7 @@ h1 {
 
 @media (max-width: 380px) {
   body {
-    padding: 56px 12px 96px;
+    padding: 56px 12px 32px;
   }
 
   .h1-top { font-size: 36px; }
@@ -1301,7 +1257,7 @@ h1 {
   transform: translate(-50%, 0);
 }
 
-/* Tooltips largos (como el de privacidad) se parten en varias líneas */
+/* Tooltips largos se parten en varias líneas */
 [data-tooltip].tooltip-wide::after {
   white-space: normal;
   width: max-content;

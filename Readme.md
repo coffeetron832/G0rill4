@@ -5,7 +5,7 @@
 <div align="center">
 
 ![Privacy](https://img.shields.io/badge/Privacy-Zero_Server-brown)
-![Version](https://img.shields.io/badge/version-2.2.2-brown)
+![Version](https://img.shields.io/badge/version-2.3.0-brown)
 ![License](https://img.shields.io/badge/license-MIT-brown)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 

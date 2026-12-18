@@ -1,0 +1,193 @@
+/* =============================================================================
+   PIE DE PÁGINA / SITE FOOTER
+   Marca y enlaces arriba, redes y datos legales abajo.
+   Sin fondos: solo texto y enlaces. Usa las variables de banana.css.
+   ============================================================================= */
+
+.site-footer {
+  width: 100%;
+  margin-top: 48px;
+  padding: 40px 16px 24px;
+  color: var(--text-p);
+  font-size: 14px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ----- Fila superior: marca a la izquierda, columnas de enlaces a la derecha ----- */
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.footer-brand {
+  max-width: 260px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.footer-logo-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.footer-tagline {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.footer-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.footer-col-title {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col a {
+  color: var(--text-p);
+  text-decoration: none;
+}
+
+.footer-col a:hover,
+.footer-col a:focus-visible {
+  color: var(--accent-link-hover);
+  text-decoration: underline;
+}
+
+/* Botón con aspecto de enlace (Cómo funciona), con pulso cada 4 s */
+.footer-link-btn {
+  display: inline-block;
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  margin: -2px -6px; /* compensa el padding para que el texto quede alineado */
+  border-radius: 6px;
+  font: inherit;
+  color: var(--text-p);
+  text-align: left;
+  cursor: pointer;
+  animation: footerHowPulse 4s ease-out infinite;
+}
+
+.footer-link-btn:hover,
+.footer-link-btn:focus-visible {
+  color: var(--accent-link-hover);
+  text-decoration: underline;
+}
+
+/* Anillo que se expande y se desvanece en el primer 12 % del ciclo (~0.5 s);
+   el resto del ciclo (3.5 s) está en reposo */
+@keyframes footerHowPulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-link);
+  }
+  12%,
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+/* ----- Franja de redes y datos legales ----- */
+
+.footer-banner {
+  border-top: 1px solid var(--border-footer);
+}
+
+.footer-banner-bar,
+.footer-banner-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-banner-bar {
+  border-bottom: 1px solid var(--border-footer);
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  color: var(--icon);
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  color: var(--accent-link-hover);
+}
+
+.footer-social a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.footer-social svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ----- Móvil ----- */
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 32px 12px 24px;
+  }
+
+  .footer-top {
+    gap: 24px;
+  }
+
+  .footer-cols {
+    width: 100%;
+    gap: 32px;
+    justify-content: space-between;
+  }
+}
+
+/* ----- Usuarios que prefieren menos movimiento ----- */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-link-btn {
+    animation: none;
+  }
+}
