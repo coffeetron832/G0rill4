@@ -1,3 +1,12 @@
+# 2.3.0 (2026-12-17)
+- Added: new footer with links, source code, issue reporting, social links and legal notices, translated into the seven interface languages.
+- Changed: the "How it works" entry point moved from the top corner to a link in the footer, with a soft pulse every 4 seconds.
+- Fix: the report now shows the image dimensions instead of a dash.
+- Fix: the processing status ("Compressing…") is shown during compression, in the selected language.
+- Fix: the footer is inert while a result dialog is open, so it cannot receive clicks or focus.
+- Fix: Shift+Tab no longer moves focus out of the "How it works" dialog.
+- Internal: code split into `compress-core.js`, `banana.js`, `i18n.js`, `tabs.js` and `trust.js`; `footer.css` added; sticky footer removed.
+
 # 2.2.2 (2026-12-12)
 - Fix: the intro overlay now blocks clicks, touch and scroll while it plays, so the upload area underneath no longer responds.
 - Fix: the "How it works" dialog and the top controls are adjusted for phones (spacing, touch targets and text wrapping).
